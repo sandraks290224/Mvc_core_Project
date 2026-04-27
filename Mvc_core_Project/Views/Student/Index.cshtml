@@ -1,0 +1,31 @@
+﻿@model  IEnumerable<Mvc_core_Project.Models.Student>
+<div class="container-mt-4">
+    <h2>Student List</h2>
+
+    <a asp-action="Create" class="btn btn-primary mb-3">+ Add Student</a>
+    <table class="table table-bordered table-striped">
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Course</th>
+            <th>EnrollmentDate</th>
+            <th>Action</th>
+        </tr>
+        @foreach (var items in Model)
+        {
+            <tr>
+                <td>@items.Name</td>
+                <td>@items.Email</td>
+                <td>@items.Course</td>
+                <td>@items.EnrollmentDate</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@items.StudentId">Edit</a>
+                    <a asp-action="Details" asp-route-id="@items.StudentId">Details</a>
+                    <a asp-action="Delete" asp-route-id="@items.StudentId">Delete</a>
+
+                </td>
+
+            </tr>
+        }
+    </table>
+</div>

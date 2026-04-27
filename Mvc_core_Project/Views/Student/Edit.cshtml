@@ -1,0 +1,52 @@
+﻿@model Mvc_core_Project.Models.Student
+
+<div class="container mt-4">
+    <h2 class="mb-3">Edit Student</h2>
+
+    <form asp-action="Edit" class="card p-4 shadow">
+
+        <input type="hidden" asp-for="StudentId" />
+
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+        <div class="form-floating mb-3">
+            <input asp-for="Name" class="form-control" placeholder="Name" />
+            <label>Student Name</label>
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="form-floating mb-3">
+            <input asp-for="Email" class="form-control" placeholder="Email" />
+            <label>Email</label>
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Course</label>
+            <select asp-for="Course" class="form-control">
+                <option value="">-- Select Course --</option>
+                <option>Full Stack Development</option>
+                <option>ASP.NET Core</option>
+                <option>React JS</option>
+                <option>JavaScript</option>
+            </select>
+            <span asp-validation-for="Course" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Enrollment Date</label>
+            <input asp-for="EnrollmentDate" type="datetime-local" class="form-control" />
+            <span asp-validation-for="EnrollmentDate" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">Update</button>
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,32 @@
+﻿@model Mvc_core_Project.Models.Student
+
+<div class="container mt-4">
+    <h2 class="mb-3">Student Details</h2>
+
+    <div class="card p-4 shadow">
+
+        <div class="row mb-2">
+            <div class="col-sm-3"><strong>Name</strong></div>
+            <div class="col-sm-9">@Model.Name</div>
+        </div>
+
+        <div class="row mb-2">
+            <div class="col-sm-3"><strong>Email</strong></div>
+            <div class="col-sm-9">@Model.Email</div>
+        </div>
+
+        <div class="row mb-2">
+            <div class="col-sm-3"><strong>Course</strong></div>
+            <div class="col-sm-9">@Model.Course</div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-sm-3"><strong>Enrollment Date</strong></div>
+            <div class="col-sm-9">@Model.EnrollmentDate</div>
+        </div>
+
+        <a asp-action="Edit" asp-route-id="@Model.StudentId" class="btn btn-primary">Edit</a>
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+
+    </div>
+</div>
